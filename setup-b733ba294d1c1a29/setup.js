@@ -11,7 +11,7 @@
   async function run() {
     var p1 = $("passphrase").value, p2 = $("passphrase2").value;
     $("out").className = ""; $("blob").value = "";
-    if (p1.length < 8) return show("err", "The passphrase must be at least 8 characters.");
+    if (p1.length < 5) return show("err", "The passphrase must be at least 5 characters.");
     if (p1 !== p2) return show("err", "The two passphrases don't match.");
     $("encrypt").disabled = true;
     show("ok", "Encrypting… (a second or two)");
