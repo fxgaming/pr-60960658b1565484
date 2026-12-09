@@ -31,13 +31,17 @@
     }).then(function (pt) { return dec.decode(pt); });
   }
 
-  // NOTE: the game page must be opened as the TOP-LEVEL page, not in an <iframe>: the game host's injected script
-  // bounces any page whose parent (location.ancestorOrigins[0]) or referrer is a foreign site to an "embedding not
-  // allowed" page. This page sends no referrer (see the meta tag) and replace() keeps it out of history.
+  // The game is hosted on THIS site (same origin, inside the Home Screen app's scope), so an installed iOS web app keeps
+  // standalone mode with no Safari bars after the hop. The decrypted target must be a same-origin path; anything else is
+  // refused, so the launcher can never send the app off-origin. replace() keeps the launcher out of the back history.
   function launch(url) {
+    var u;
+    try { u = new URL(url, location.href); } catch (e) { return false; }
+    if (u.origin !== location.origin || u.pathname.indexOf(new URL("./", location.href).pathname) !== 0) return false;
     $("gate").hidden = true;
     $("loading").hidden = false;
-    location.replace(url);
+    location.replace(u.href);
+    return true;
   }
 
   function showGate(message) {
@@ -51,7 +55,10 @@
     var s = null;
     try { s = localStorage.getItem(KEY_STORE); } catch (e) {}
     if (!s) return Promise.resolve(false);
-    return decryptUrl(b64d(s)).then(function (u) { launch(u); return true; }).catch(function (e) {
+    return decryptUrl(b64d(s)).then(function (u) {
+      if (!launch(u)) showGate("Could not load the game right now. Check your connection and reload.");
+      return true;
+    }).catch(function (e) {
       // saved key no longer matches (rotated) or the blob could not be read
       if (e && e.name === "OperationError") { try { localStorage.removeItem(KEY_STORE); } catch (x) {} return false; }
       showGate("Could not load the game right now. Check your connection and reload.");
@@ -76,7 +83,7 @@
         return decryptUrl(kRaw).then(function (u) {
           try { localStorage.setItem(KEY_STORE, btoa(String.fromCharCode.apply(null, kRaw))); } catch (e) {}
           $("pw").value = "";
-          launch(u);
+          if (!launch(u)) { $("go").disabled = false; $("msg").textContent = "Could not load the game right now. Try again in a moment."; }
         });
       }, function () { throw Object.assign(new Error("bad"), { wrong: true }); });
     }).catch(function (e) {

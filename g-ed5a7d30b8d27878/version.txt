@@ -1,0 +1,5 @@
+sha: db5c41b78a90cac76828c1489b716e83f3c07a49
+sha_short: db5c41b
+branch: agent/demo
+built_utc: 2026-12-09T19:33:23Z
+built_pacific: 2026-12-09 11:33:23 PST
