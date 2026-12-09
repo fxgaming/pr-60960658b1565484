@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puget Roots launcher setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+body{font-family:system-ui,sans-serif;max-width:30rem;margin:3rem auto;padding:0 1rem;background:#16181a;color:#eee}
+label{display:block;margin-top:1rem;font-size:.95rem}
+input{width:100%;box-sizing:border-box;font-size:1.1rem;padding:.6rem;margin-top:.3rem}
+button{margin-top:1.2rem;font-size:1.1rem;padding:.7rem 1.4rem}
+#status{margin-top:1.2rem;padding:.8rem;border-radius:6px;display:none}
+#status.ok{display:block;background:#1f4d2b}
+#status.err{display:block;background:#6b2323}
+#out{display:none;margin-top:1rem}
+#out.show{display:block}
+textarea{width:100%;box-sizing:border-box;height:9rem;font-family:ui-monospace,monospace;font-size:.8rem}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<h1>Puget Roots launcher setup</h1>
+<p>Choose a passphrase you'll type <b>once on each device</b> (e.g. on your iPhone's Home Screen app).
+It is not the itch.io password. It is used only in this browser and is never sent anywhere.
+Write it down: if you lose it, a new one has to be set.</p>
+<form id="f" autocomplete="off" onsubmit="return false">
+  <label for="passphrase">Launcher passphrase <small>(at least 8 characters)</small></label>
+  <input id="passphrase" name="passphrase" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="8">
+  <label for="passphrase2">Confirm passphrase</label>
+  <input id="passphrase2" name="passphrase2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="8">
+  <button id="encrypt" type="button">Encrypt</button>
+</form>
+<div id="status" role="status"></div>
+<div id="out">
+  <label for="blob">Encrypted setup text</label>
+  <textarea id="blob" readonly spellcheck="false"></textarea>
+  <button id="copy" type="button">Copy</button>
+</div>
+<script src="setup.js"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
 *.key
 data_key
 .url_blob.*
+wrapped_key.json.prev
+.wrapped_key.*
