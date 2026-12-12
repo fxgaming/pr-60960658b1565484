@@ -1,0 +1,5 @@
+sha: c9f6cb4c55e440707fd75bffefc99f90b0ab9f60
+sha_short: c9f6cb4
+branch: agent/demo
+built_utc: 2026-12-12T13:38:03Z
+built_pacific: 2026-12-12 05:38:03 PST
