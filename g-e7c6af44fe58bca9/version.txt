@@ -1,5 +1,0 @@
-sha: 3eaf8b5e613695ede4d7f652d6060dbb329fecad
-sha_short: 3eaf8b5
-branch: agent/demo-market
-built_utc: 2026-12-12T23:31:21Z
-built_pacific: 2026-12-12 15:31:21 PST

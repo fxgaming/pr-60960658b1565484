@@ -1,0 +1,5 @@
+sha: e8ed2040823a1d4b3769ecd5c32cc7deb1b9e0ea
+sha_short: e8ed204
+branch: agent/farm-zoom-anim
+built_utc: 2026-12-14T14:54:58Z
+built_pacific: 2026-12-14 06:54:58 PST
