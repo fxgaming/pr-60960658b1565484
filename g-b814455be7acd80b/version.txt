@@ -1,5 +1,0 @@
-sha: 63cf382a6372ad42886946f122b4ae8745c150ac
-sha_short: 63cf382
-branch: agent/demo-rc
-built_utc: 2026-12-13T22:46:29Z
-built_pacific: 2026-12-13 14:46:29 PST
