@@ -1,5 +1,0 @@
-sha: 4caffaa2ec2681b6738da218b448bac3ce1031e8
-sha_short: 4caffaa
-branch: HEAD
-built_utc: 2026-12-14T17:34:45Z
-built_pacific: 2026-12-14 09:34:45 PST
