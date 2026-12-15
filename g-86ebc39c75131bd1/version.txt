@@ -1,5 +1,0 @@
-sha: f9d1e32f76f328a9b2cd59bd8cbe07a1cd799c64
-sha_short: f9d1e32
-branch: agent/demo-rc
-built_utc: 2026-12-14T00:01:36Z
-built_pacific: 2026-12-13 16:01:36 PST
