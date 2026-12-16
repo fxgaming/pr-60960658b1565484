@@ -1,5 +1,0 @@
-sha: f4691bf61272afe8630d736a260a7cd0280c9ed1
-sha_short: f4691bf
-branch: agent/atmosphere
-built_utc: 2026-12-15T08:37:41Z
-built_pacific: 2026-12-15 00:37:41 PST
