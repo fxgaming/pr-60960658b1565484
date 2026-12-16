@@ -1,5 +1,0 @@
-sha: d27475695881bdc0f64a4bdf28774187c16b5e93
-sha_short: d274756
-branch: HEAD
-built_utc: 2026-12-15T05:24:03Z
-built_pacific: 2026-12-14 21:24:03 PST
