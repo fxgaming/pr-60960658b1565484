@@ -1,5 +1,0 @@
-sha: 15452ea966c1ad601221ced1fd0cd527371f143d
-sha_short: 15452ea
-branch: agent/atmosphere-next
-built_utc: 2026-12-18T17:58:41Z
-built_pacific: 2026-12-18 09:58:41 PST
