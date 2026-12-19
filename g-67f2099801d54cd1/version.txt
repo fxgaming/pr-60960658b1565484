@@ -1,0 +1,5 @@
+sha: 81a83852b44998f5c305e4be9caf3b78d1b6b745
+sha_short: 81a8385
+branch: agent/atmosphere-next
+built_utc: 2026-12-19T15:52:58Z
+built_pacific: 2026-12-19 07:52:58 PST
