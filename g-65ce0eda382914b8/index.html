@@ -50,7 +50,12 @@ html {
 	height: 100vh;
 	height: 100dvh;
 	background: #000;
+	/* CIE-10: no scroll / zoom / selection / long-press callout on the canvas (iOS Home Screen app). */
 	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
 }
 
 #canvas:focus {
@@ -225,7 +230,9 @@ html {
 		});
 	}
 	/* touchend / pointerup / click / keydown / mouseup are user activations on iOS; touchstart is not. */
-	['touchend', 'pointerup', 'mouseup', 'click', 'keydown'].forEach(function (t) {
+	/* CIE-10: touchstart is added too, so a context made later (or left suspended) is kicked on the
+	   first contact; touchend / pointerup stay the reliable iOS user activations. */
+	['touchstart', 'touchend', 'pointerup', 'mouseup', 'click', 'keydown'].forEach(function (t) {
 		win.addEventListener(t, function (ev) {
 			st.gestures++; st.last_gesture = t;
 			setSession();
@@ -295,6 +302,23 @@ html {
 	win.addEventListener('orientationchange', function () { setTimeout(pump, 50); setTimeout(pump, 400); });
 	if (win.visualViewport) { win.visualViewport.addEventListener('resize', pump); }
 
+	/* CIE-10: cancel active timing rings and farm drags when a touch is taken by the system
+	   (touchcancel: Home swipe, Control Center, notification shade), the page hides
+	   (visibilitychange / pagehide) or the window loses focus (blur). The counter
+	   window.__pr_touch_cancel_seq goes up and window.__pr_on_touch_cancel(reason) is called when
+	   the game registered it; FarmTouchGuard.poll_web() also reads the counter every frame. */
+	win.__pr_touch_cancel_seq = 0;
+	win.__pr_touch_cancel_last = '';
+	function touchCancel(why) {
+		win.__pr_touch_cancel_seq++;
+		win.__pr_touch_cancel_last = why;
+		if (typeof win.__pr_on_touch_cancel === 'function') { try { win.__pr_on_touch_cancel(why); } catch (e) { /* ignore */ } }
+	}
+	win.addEventListener('touchcancel', function () { touchCancel('touchcancel'); }, {capture: true, passive: true});
+	doc.addEventListener('visibilitychange', function () { if (doc.hidden) { touchCancel('visibilitychange'); } });
+	win.addEventListener('pagehide', function () { touchCancel('pagehide'); });
+	win.addEventListener('blur', function () { touchCancel('blur'); });
+
 	/* No rubber-banding, pinch or double-tap zoom. */
 	doc.addEventListener('touchmove', function (e) { e.preventDefault(); }, {passive: false});
 	['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) { doc.addEventListener(t, function (e) { e.preventDefault(); }); });
@@ -319,7 +343,7 @@ html {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":30981620,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":31246496,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
